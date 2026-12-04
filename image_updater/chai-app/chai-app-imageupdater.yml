@@ -1,0 +1,22 @@
+apiVersion: argocd-image-updater.argoproj.io/v1alpha1
+kind: ImageUpdater
+metadata:
+  name: chai-app-updater
+  namespace: argocd
+
+spec:
+  applicationRefs:
+    - namePattern: "chai-app"
+      images:
+        - alias: "chai"
+          imageName: "ankitpra/chai-devops:~1.0"
+          manifestTargets:
+            kustomize:
+              name: "ankitpra/chai-devops"
+          commonUpdateSettings:
+            updateStrategy: semver
+
+  writeBackConfig:
+    method: git
+    gitConfig:
+      branch: main
